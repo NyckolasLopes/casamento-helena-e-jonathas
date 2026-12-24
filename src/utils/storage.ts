@@ -178,16 +178,19 @@ export async function savePixConfig(config: PixConfig): Promise<{ error?: string
   if (isSupabaseConfigured && supabase) {
     const { error } = await supabase
       .from('wedding_settings')
-      .update({
-        pix_key_type: config.keyType,
-        pix_key: config.key,
-        merchant_name: config.merchantName,
-        merchant_city: config.merchantCity,
-        txid: config.txid,
-        whatsapp: config.whatsapp || '',
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', 1);
+      .upsert(
+        {
+          id: 1,
+          pix_key_type: config.keyType,
+          pix_key: config.key,
+          merchant_name: config.merchantName,
+          merchant_city: config.merchantCity,
+          txid: config.txid,
+          whatsapp: config.whatsapp || '',
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'id' }
+      );
 
     if (error) {
       return { error: error.message };
@@ -264,30 +267,28 @@ export async function createRsvp(
   };
 
   if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase
-      .from('rsvps')
-      .insert({
-        name: input.name,
-        attending: input.attending,
-        adults: input.adults,
-        children: input.children,
-        companion_names: input.companionNames,
-        phone: input.phone,
-        email: input.email,
-        dietary: input.dietary,
-        message: input.message,
-        gift_amount: input.giftAmount || 0,
-        gift_confirmed: input.giftConfirmed || false,
-        gift_note: input.giftNote || '',
-      })
-      .select('id, created_at')
-      .maybeSingle();
+    // Sem .select() após .insert() para respeitar o RLS (convidado anon só tem INSERT, não SELECT)
+    const { error } = await supabase.from('rsvps').insert({
+      name: input.name,
+      attending: input.attending,
+      adults: input.adults,
+      children: input.children,
+      companion_names: input.companionNames,
+      phone: input.phone,
+      email: input.email,
+      dietary: input.dietary,
+      message: input.message,
+      gift_amount: input.giftAmount || 0,
+      gift_confirmed: input.giftConfirmed || false,
+      gift_note: input.giftNote || '',
+    });
 
-    if (!error && data) {
-      localRecord.id = data.id;
-      localRecord.createdAt = data.created_at;
+    if (error) {
+      console.error('Erro ao salvar RSVP no Supabase:', error.message);
     }
-    const updated = await fetchRsvps();
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    const updated = sessionData.session ? await fetchRsvps() : [];
     return { record: localRecord, list: updated };
   }
 
