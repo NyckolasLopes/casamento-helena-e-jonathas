@@ -653,6 +653,141 @@ a {
 }
 
 /* =========================================================
+   Form Grids, Pix Card, Footer & Couple Admin Panel
+   ========================================================= */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pix-card {
+  padding: clamp(22px, 4.5vw, 52px);
+}
+
+.pix-layout {
+  gap: 32px;
+  align-items: center;
+}
+
+.pix-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pix-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  background-color: var(--color-marfim);
+  padding: clamp(20px, 3.5vw, 36px);
+  min-width: 0;
+}
+
+.pix-qr-frame {
+  background-color: #ffffff;
+  padding: 12px;
+  border: 1px solid var(--border-hairline);
+  width: min(244px, 100%);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pix-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-blush-paper);
+  border-top: 1px solid var(--border-hairline);
+  padding-block: clamp(52px, 8vw, 92px);
+  text-align: center;
+}
+
+.admin-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.admin-kpi {
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.admin-kpi__val {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-guest-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-guest-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-gift-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto auto;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  align-items: end;
+}
+
+/* =========================================================
    Modal / Lightbox Backdrop
    ========================================================= */
 .modal-backdrop {
@@ -671,12 +806,166 @@ a {
 .modal-panel {
   width: 100%;
   max-width: 720px;
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow-y: auto;
   background-color: var(--color-marfim);
-  padding: clamp(24px, 4vw, 44px);
+  padding: clamp(22px, 4vw, 40px);
   position: relative;
   border: 1px solid rgba(48, 59, 76, 0.16);
+}
+
+/* =========================================================
+   Mobile-First Full Framing Refinements (<= 768px & <= 480px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .form-grid-2,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-kpi--highlight {
+    grid-column: span 2;
+  }
+
+  .admin-gift-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .section-header {
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+  }
+
+  .pill-btn {
+    padding: 12px 22px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .pill-btn--sm {
+    padding: 9px 15px;
+    font-size: 0.68rem;
+  }
+
+  /* Evita zoom automático no iOS Safari ao focar inputs */
+  .editorial-input,
+  .editorial-select,
+  .editorial-textarea {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding-top: 76px;
+    padding-bottom: 44px;
+  }
+
+  .hero__content {
+    width: 100%;
+    padding-inline: 14px;
+  }
+
+  .hero__names {
+    font-size: clamp(2.85rem, 13.5vw, 4rem);
+    margin-block: 10px 14px;
+  }
+
+  .hero__countdown {
+    width: 100%;
+    max-width: 340px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 18px 24px;
+    padding-block: 12px;
+  }
+
+  .hero__countdown-num {
+    font-size: 1.65rem;
+  }
+
+  .hero__countdown-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__actions {
+    width: 100%;
+    max-width: 290px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero__actions .pill-btn {
+    width: 100%;
+  }
+
+  .botanical-corner--tl,
+  .botanical-corner--tr {
+    top: 46px;
+    width: 132px;
+    opacity: 0.55;
+  }
+
+  .botanical-corner--bl,
+  .botanical-corner--br {
+    width: 132px;
+    opacity: 0.48;
+  }
+
+  .editorial-gallery {
+    margin-top: 36px;
+    gap: 14px;
+  }
+
+  .gallery-card {
+    padding: 10px 10px 16px;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .modal-panel {
+    padding: 18px 14px;
+    max-height: 94dvh;
+    margin-block: auto;
+  }
+
+  .admin-guest-card {
+    padding: 14px;
+  }
 }
 
 /* =========================================================
@@ -701,3 +990,4 @@ a {
   animation: gentleSway 9.5s ease-in-out infinite reverse;
   transform-origin: center;
 }
+

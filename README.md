@@ -3,24 +3,23 @@
 > **24 de Abril de 2027 · 16h00 · Sítio da Figueira · Porto Alegre, RS**
 > *Toda grande história encontra um lugar para florescer.*
 
-Site editorial de casamento desenvolvido com foco em **design, micro-animações, UX e UI**, unindo o painel visual oficial **"À sombra da figueira"** (cores, monograma `HJ`, figueira em transparência, arranjos de tulipas, cardápio completo e manual dos padrinhos) à estética editorial botânica.
+Site editorial de casamento desenvolvido com foco em **design, micro-animações, UX/UI e experiência mobile-first**, unindo o painel visual oficial **"À sombra da figueira"** à linguagem editorial botânica.
 
 ---
 
 ## Destaques do Projeto
 
-- **Identidade Visual Oficial**: Paleta Marfim (`#F8F5EE`), Azul Fechado (`#303B4C`), Rosa (`#D52D78`), Apricot (`#EF9472`) e Amarelo (`#E7B841`), monograma autoral `HJ`, ilustrações botânicas sangrando nas bordas com parallax suave e figueira centenária em transparência.
-- **Fotos Reais em Alta Resolução**: Galeria editorial assimétrica com Lightbox interativo e navegação por teclado.
-- **O Grande Dia & Sítio da Figueira**: Grid editorial plano de 4 colunas com ícones line-art autorais, endereço completo, mapa integrado e atalhos para Google Maps e Waze.
-- **Cardápio Oficial Interativo**: Todas as categorias do cardápio (Entradas, Mini Saladas, Carnes na Tábua, Iguarias Quentes, Sobremesa & Madrugada e Bebidas) com transições fluidas.
-- **Manual dos Padrinhos**: Seletor interativo da paleta vibrante das madrinhas e guia do traje dos padrinhos (terno azul, camisa branca e sem gravata).
-- **Presente via Pix (Valor Livre + QR Code Bancário Real)**:
-  - Sem lista comercial obrigatória — cada convidado escolhe o valor que quiser (ou deixa em **Valor livre** para digitar direto no app do banco).
-  - Cadastro de chave Pix (CPF, CNPJ, E-mail, Celular ou Chave Aleatória EVP) que gera na hora o **BR Code oficial BACEN (EMV® QRCPS-MPM com CRC-16/CCITT-FALSE)** + **QR Code escaneável** + **Pix Copia e Cola** reconhecido por todos os bancos brasileiros.
-- **Confirmação de Presença (RSVP) & Mural de Carinho**:
-  - Confirmação completa de adultos, crianças, nomes dos acompanhantes, restrições alimentares e recado.
-  - Botão de salvar direto no Google Calendar e aviso opcional no WhatsApp dos noivos.
-  - **Área dos Noivos** (no rodapé) com contagem de confirmados, exportação de planilha **CSV (Excel)** e integração pronta para **Planilha do Google / Formspree**.
+- **100% Enquadrado para Mobile e Desktop**: Layout responsivo fluido (360px a 1440px+), sem rolagem horizontal, inputs com `16px` no mobile para evitar zoom automático no iOS e menu mobile dedicado.
+- **Identidade Visual Oficial**: Paleta Marfim (`#F8F5EE`), Azul Fechado (`#303B4C`), Rosa (`#D52D78`), Apricot (`#EF9472`) e Amarelo (`#E7B841`), monograma `HJ`, figueira em transparência e arranjos de tulipas com parallax suave.
+- **Fotos Reais em Alta Resolução**: Galeria editorial assimétrica com Lightbox interativo.
+- **O Grande Dia & Sítio da Figueira**: Grid editorial de 4 colunas com ícones line-art autorais, endereço oficial, mapa integrado e atalhos para Google Maps e Waze.
+- **Cardápio Oficial Interativo & Manual dos Padrinhos**: Todas as categorias do cardápio e guia interativo de cores das madrinhas e traje dos padrinhos.
+- **Presente (Pix Valor Livre + QR Code Bancário Real)**:
+  - Funciona por padrão em **Valor livre** (ou valor escolhido pelo convidado), gerando o **BR Code oficial BACEN (EMV® QRCPS-MPM com CRC-16/CCITT-FALSE)** + QR Code escaneável + Pix Copia e Cola.
+  - Opção para o convidado avisar seu nome e valor enviado para os noivos.
+- **Confirmação de Presença (RSVP) + Área dos Noivos com Login**:
+  - Botão discreto **`Área dos Noivos`** no rodapé abre uma **tela de Login**.
+  - Dentro do login: lista completa de **Confirmados**, todos os dados de cada pessoa, **campo de Valor do Presente (R$) por convidado** com soma total e confirmação de recebimento, exportação em **CSV (Excel)** e cadastro da **Chave Pix**.
 
 ---
 
@@ -31,13 +30,13 @@ npm install
 npm run dev
 ```
 
-Para validar o gerador de BR Code Pix (padrão BACEN):
+Validar o gerador de BR Code Pix (padrão BACEN):
 
 ```bash
 npm run test:pix
 ```
 
-Para gerar o build de produção:
+Build de produção:
 
 ```bash
 npm run build
@@ -45,59 +44,25 @@ npm run build
 
 ---
 
-## Como configurar a Chave Pix permanentemente
+## Integração com Supabase (Login Real + Banco de Dados Online Grátis)
 
-Você pode cadastrar a chave Pix de 3 formas:
+O projeto já vem **pronto para Supabase** (`@supabase/supabase-js`), com fallback local automático quando as variáveis ainda não estão configuradas.
 
-1. **Pela interface do site**: na seção **Presente** ou na **Área dos Noivos** (no rodapé).
-2. **Por link compartilhável**: na **Área dos Noivos → Chave Pix**, clique em **"Copiar Link com Pix Configurado"**.
-3. **Fixa no código (recomendado para publicação oficial)**: edite `DEFAULT_PIX_CONFIG` em `src/config/weddingConfig.ts`:
+### Passo a passo (3 minutos):
 
-```ts
-export const DEFAULT_PIX_CONFIG: PixConfig = {
-  keyType: 'cpf', // 'cpf' | 'cnpj' | 'email' | 'phone' | 'evp'
-  key: '000.000.000-00',
-  merchantName: 'HELENA CESTARI RAMOS', // até 25 caracteres
-  merchantCity: 'PORTO ALEGRE', // até 15 caracteres
-  txid: 'CASAMENTOHEJ',
-  whatsapp: '51999999999', // opcional para aviso de RSVP
-};
+1. Crie uma conta e um projeto gratuito em [supabase.com](https://supabase.com).
+2. No painel do Supabase, abra **SQL Editor** e execute o arquivo [`supabase/schema.sql`](./supabase/schema.sql).
+   - Ele cria as tabelas `rsvps` (incluindo `gift_amount`, `gift_confirmed` e `gift_note`), `guestbook` e `wedding_settings`, além das políticas de segurança **RLS** (convidados enviam RSVP/recado; somente os noivos autenticados visualizam os dados privados, editam valores de presentes e alteram a chave Pix).
+3. Crie o login da Helena/Jonathas em **Authentication → Users → Add user** (e-mail e senha).
+4. Copie `.env.example` para `.env` (ou adicione as variáveis no deploy na Vercel/Netlify):
+
+```env
+VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+VITE_SUPABASE_ANON_KEY=sua-anon-key-publica
 ```
 
----
-
-## Como conectar o RSVP a uma Planilha do Google (Grátis)
-
-Para que todas as confirmações de presença de qualquer celular caiam automaticamente na planilha da Helena:
-
-1. Crie uma nova planilha no [Google Sheets](https://sheets.google.com).
-2. Acesse **Extensões → Apps Script** e cole o código abaixo:
-
-```javascript
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow([
-      'Data', 'Nome', 'Comparecerá', 'Adultos', 'Crianças',
-      'Acompanhantes', 'Telefone', 'E-mail', 'Restrição Alimentar', 'Recado'
-    ]);
-  }
-  sheet.appendRow([
-    new Date(),
-    data.name,
-    data.attending === 'yes' ? 'Sim' : 'Não',
-    data.adults,
-    data.children,
-    data.companionNames,
-    data.phone,
-    data.email,
-    data.dietary,
-    data.message
-  ]);
-  return ContentService.createTextOutput('OK');
-}
-```
-
-3. Clique em **Implantar → Nova implantação → App da Web**, defina acesso como **Qualquer pessoa** e copie a URL gerada.
-4. Cole essa URL na **Área dos Noivos → Planilha & WhatsApp** (ou salve diretamente como padrão no projeto).
+### Acesso em Modo Local (sem Supabase configurado)
+Enquanto as variáveis do Supabase não estiverem preenchidas, o login local padrão para testes é:
+- **E-mail**: `helena@casamento.com`
+- **Senha**: `24042027`
+*(Pode ser alterado via `VITE_ADMIN_EMAIL` e `VITE_ADMIN_PASSWORD` no `.env`.)*

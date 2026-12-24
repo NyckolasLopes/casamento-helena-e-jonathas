@@ -9,20 +9,11 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
   return (
-    <footer
-      style={{
-        position: 'relative',
-        overflow: 'hidden',
-        backgroundColor: 'var(--color-blush-paper)',
-        borderTop: '1px solid var(--border-hairline)',
-        paddingBlock: 'clamp(56px, 8vw, 92px)',
-        textAlign: 'center',
-      }}
-    >
-      <div className="botanical-corner botanical-corner--bl animate-sway" style={{ opacity: 0.45 }}>
+    <footer className="site-footer">
+      <div className="botanical-corner botanical-corner--bl animate-sway" style={{ opacity: 0.42 }}>
         <TulipCluster variant="bl" />
       </div>
-      <div className="botanical-corner botanical-corner--br animate-sway-delayed" style={{ opacity: 0.45 }}>
+      <div className="botanical-corner botanical-corner--br animate-sway-delayed" style={{ opacity: 0.42 }}>
         <TulipCluster variant="br" />
       </div>
 
@@ -41,12 +32,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
 
         <p
           className="script-accent"
-          style={{ fontSize: 'clamp(2.1rem, 4.5vw, 3.1rem)', marginTop: '4px' }}
+          style={{ fontSize: 'clamp(2.1rem, 5vw, 3.1rem)', marginTop: '4px' }}
         >
           {WEDDING_INFO.couple.fullName}
         </p>
 
-        <span className="eyebrow">
+        <span className="eyebrow" style={{ lineHeight: 1.7 }}>
           {WEDDING_INFO.date.formattedShort} · {WEDDING_INFO.venue.name} · {WEDDING_INFO.date.city}
         </span>
 
@@ -68,10 +59,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             type="button"
             onClick={onOpenAdmin}
             className="pill-btn pill-btn--sm pill-btn--ink"
-            style={{ opacity: 0.72 }}
+            style={{ opacity: 0.78 }}
           >
             <Lock size={13} />
-            Área dos Noivos (Pix &amp; Confirmados)
+            Área dos Noivos
           </button>
         </div>
       </div>

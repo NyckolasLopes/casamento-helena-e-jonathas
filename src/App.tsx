@@ -13,15 +13,22 @@ import { CoupleAdminModal } from './components/CoupleAdminModal';
 import { IntroCurtain } from './components/MotionPrimitives';
 import type { PixConfig } from './config/weddingConfig';
 import {
-  deleteRsvp,
-  loadGuestbook,
-  loadPixConfig,
-  loadRsvps,
+  addGuestbookEntry,
+  createRsvp,
+  deleteRsvpRecord,
+  fetchGuestbook,
+  fetchPixConfig,
+  fetchRsvps,
+  getCoupleSession,
+  loadPixConfigSync,
   loadWebhookUrl,
-  saveGuestbookEntry,
+  registerPixGiftFromGuest,
   savePixConfig,
-  saveRsvp,
   saveWebhookUrl,
+  signInCouple,
+  signOutCouple,
+  updateRsvpGift,
+  type CoupleSession,
   type GuestbookEntry,
   type RsvpRecord,
 } from './utils/storage';
@@ -37,19 +44,50 @@ export const App: React.FC = () => {
   const [showIntro, setShowIntro] = useState(true);
   const [adminOpen, setAdminOpen] = useState(false);
 
-  const [pixConfig, setPixConfig] = useState<PixConfig>(() => loadPixConfig());
+  const [session, setSession] = useState<CoupleSession | null>(null);
+  const [pixConfig, setPixConfig] = useState<PixConfig>(() => loadPixConfigSync());
   const [webhookUrl, setWebhookUrl] = useState<string>(() => loadWebhookUrl());
-  const [rsvps, setRsvps] = useState<RsvpRecord[]>(() => loadRsvps());
-  const [guestbook, setGuestbook] = useState<GuestbookEntry[]>(() => loadGuestbook());
+  const [rsvps, setRsvps] = useState<RsvpRecord[]>([]);
+  const [guestbook, setGuestbook] = useState<GuestbookEntry[]>([]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowIntro(false), 1650);
     return () => window.clearTimeout(timer);
   }, []);
 
-  const handleSavePixConfig = (next: PixConfig) => {
-    setPixConfig(next);
-    savePixConfig(next);
+  useEffect(() => {
+    fetchPixConfig().then(setPixConfig);
+    fetchGuestbook().then(setGuestbook);
+    getCoupleSession().then((activeSession) => {
+      setSession(activeSession);
+      if (activeSession) {
+        fetchRsvps().then(setRsvps);
+      }
+    });
+  }, []);
+
+  const handleLogin = async (email: string, password: string) => {
+    const res = await signInCouple(email, password);
+    if (res.session) {
+      setSession(res.session);
+      const list = await fetchRsvps();
+      setRsvps(list);
+    }
+    return { error: res.error };
+  };
+
+  const handleLogout = async () => {
+    await signOutCouple();
+    setSession(null);
+    setRsvps([]);
+  };
+
+  const handleSavePixConfig = async (next: PixConfig) => {
+    const res = await savePixConfig(next);
+    if (!res.error) {
+      setPixConfig(next);
+    }
+    return res;
   };
 
   const handleSaveWebhookUrl = (url: string) => {
@@ -57,16 +95,43 @@ export const App: React.FC = () => {
     saveWebhookUrl(url);
   };
 
-  const handleAddRsvp = (record: RsvpRecord) => {
-    setRsvps(saveRsvp(record));
+  const handleAddRsvp = async (input: Omit<RsvpRecord, 'id' | 'createdAt'>) => {
+    const { record, list } = await createRsvp(input);
+    if (session) {
+      setRsvps(list);
+    }
+    return record;
   };
 
-  const handleDeleteRsvp = (id: string) => {
-    setRsvps(deleteRsvp(id));
+  const handleUpdateRsvpGift = async (
+    id: string,
+    giftAmount: number,
+    giftConfirmed: boolean,
+    giftNote: string
+  ) => {
+    const updated = await updateRsvpGift(id, giftAmount, giftConfirmed, giftNote);
+    setRsvps(updated);
   };
 
-  const handleAddGuestbook = (entry: GuestbookEntry) => {
-    setGuestbook(saveGuestbookEntry(entry));
+  const handleDeleteRsvp = async (id: string) => {
+    const updated = await deleteRsvpRecord(id);
+    setRsvps(updated);
+  };
+
+  const handleRegisterGift = async (params: {
+    name: string;
+    amount: number;
+    note?: string;
+  }) => {
+    const updated = await registerPixGiftFromGuest(params);
+    if (session) {
+      setRsvps(updated);
+    }
+  };
+
+  const handleAddGuestbook = async (entry: Omit<GuestbookEntry, 'id' | 'createdAt'>) => {
+    const updated = await addGuestbookEntry(entry);
+    setGuestbook(updated);
   };
 
   return (
@@ -89,7 +154,8 @@ export const App: React.FC = () => {
         <GodparentsSection />
         <PixGiftSection
           pixConfig={pixConfig}
-          onSavePixConfig={handleSavePixConfig}
+          onOpenAdmin={() => setAdminOpen(true)}
+          onRegisterGift={handleRegisterGift}
         />
         <RsvpSection
           pixConfig={pixConfig}
@@ -105,11 +171,15 @@ export const App: React.FC = () => {
       <CoupleAdminModal
         open={adminOpen}
         onClose={() => setAdminOpen(false)}
+        session={session}
+        onLogin={handleLogin}
+        onLogout={handleLogout}
         pixConfig={pixConfig}
         onSavePixConfig={handleSavePixConfig}
         webhookUrl={webhookUrl}
         onSaveWebhookUrl={handleSaveWebhookUrl}
         rsvps={rsvps}
+        onUpdateRsvpGift={handleUpdateRsvpGift}
         onDeleteRsvp={handleDeleteRsvp}
       />
     </>

@@ -9,9 +9,9 @@ import { EditorialReveal, StaggerGroup, StaggerItem } from './MotionPrimitives';
 interface RsvpSectionProps {
   pixConfig: PixConfig;
   webhookUrl: string;
-  onAddRsvp: (record: RsvpRecord) => void;
+  onAddRsvp: (record: Omit<RsvpRecord, 'id' | 'createdAt'>) => Promise<RsvpRecord>;
   guestbook: GuestbookEntry[];
-  onAddGuestbook: (entry: GuestbookEntry) => void;
+  onAddGuestbook: (entry: Omit<GuestbookEntry, 'id' | 'createdAt'>) => Promise<void>;
 }
 
 const DIETARY_OPTIONS = [
@@ -67,8 +67,7 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
     if (!name.trim()) return;
 
     setSubmitting(true);
-    const record: RsvpRecord = {
-      id: `rsvp_${Date.now()}`,
+    const payload: Omit<RsvpRecord, 'id' | 'createdAt'> = {
       name: name.trim(),
       attending,
       adults: attending === 'yes' ? adults : 0,
@@ -78,37 +77,36 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
       email: email.trim(),
       dietary: attending === 'yes' ? dietary : '—',
       message: message.trim(),
-      createdAt: new Date().toISOString(),
+      giftAmount: 0,
+      giftConfirmed: false,
+      giftNote: '',
     };
 
-    onAddRsvp(record);
+    const saved = await onAddRsvp(payload);
 
     if (publishToWall && message.trim()) {
-      onAddGuestbook({
-        id: `msg_${Date.now()}`,
+      await onAddGuestbook({
         name: name.trim(),
         relation: attending === 'yes' ? 'Presença confirmada' : 'Com carinho',
         message: message.trim(),
-        createdAt: new Date().toISOString(),
       });
     }
 
-    // Integração opcional com Webhook (Google Sheets Apps Script ou Formspree)
     if (webhookUrl) {
       try {
         await fetch(webhookUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           mode: 'no-cors',
-          body: JSON.stringify(record),
+          body: JSON.stringify(saved),
         });
       } catch {
-        // Mantém salvo localmente mesmo se webhook estiver indisponível
+        // Mantém salvo mesmo se webhook estiver indisponível
       }
     }
 
     setSubmitting(false);
-    setSubmittedRecord(record);
+    setSubmittedRecord(saved);
   };
 
   const resetRsvp = () => {
@@ -124,15 +122,13 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
     setMessage('');
   };
 
-  const handleAddWallOnly = (e: React.FormEvent) => {
+  const handleAddWallOnly = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!wallName.trim() || !wallMessage.trim()) return;
-    onAddGuestbook({
-      id: `msg_${Date.now()}`,
+    await onAddGuestbook({
       name: wallName.trim(),
       relation: wallRelation.trim() || 'Convidado(a)',
       message: wallMessage.trim(),
-      createdAt: new Date().toISOString(),
     });
     setWallName('');
     setWallRelation('');
@@ -171,7 +167,7 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
 
         <EditorialReveal delay={0.1}>
           <div className="editorial-grid-frame">
-            <div className="flat-card" style={{ padding: 'clamp(28px, 5vw, 52px)' }}>
+            <div className="flat-card" style={{ padding: 'clamp(22px, 5vw, 52px)' }}>
               <AnimatePresence mode="wait">
                 {submittedRecord ? (
                   <motion.div
@@ -208,7 +204,7 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
                       style={{
                         fontFamily: 'var(--font-display)',
                         fontWeight: 400,
-                        fontSize: 'clamp(1.9rem, 3.6vw, 2.5rem)',
+                        fontSize: 'clamp(1.75rem, 4.2vw, 2.5rem)',
                       }}
                     >
                       {submittedRecord.attending === 'yes'
@@ -273,12 +269,11 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     onSubmit={handleSubmitRsvp}
-                    style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}
+                    style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
                   >
-                    {/* Seletor de comparecimento em pills */}
                     <div>
                       <span className="editorial-label">Você vai comparecer?</span>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '8px' }}>
                         <button
                           type="button"
                           onClick={() => setAttending('yes')}
@@ -301,13 +296,7 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
                       </div>
                     </div>
 
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-                        gap: '18px',
-                      }}
-                    >
+                    <div className="form-grid-2">
                       <div>
                         <label htmlFor="rsvp-name" className="editorial-label">
                           Nome completo *
@@ -341,13 +330,7 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
 
                     {attending === 'yes' && (
                       <>
-                        <div
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-                            gap: '18px',
-                          }}
-                        >
+                        <div className="form-grid-3">
                           <div>
                             <label htmlFor="rsvp-adults" className="editorial-label">
                               Adultos (incluindo você)
@@ -487,11 +470,11 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
           </div>
         </EditorialReveal>
 
-        {/* Mural de Carinho — inspirado na seção Mensagens do iCasei */}
-        <div id="mensagens" style={{ marginTop: 'clamp(64px, 8vw, 96px)' }}>
+        {/* Mural de Carinho */}
+        <div id="mensagens" style={{ marginTop: 'clamp(56px, 8vw, 96px)' }}>
           <EditorialReveal className="section-header" delay={0.08}>
             <span className="eyebrow eyebrow--accent">MURAL DE CARINHO</span>
-            <h3 className="section-heading" style={{ fontSize: 'clamp(1.65rem, 3.4vw, 2.4rem)' }}>
+            <h3 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)' }}>
               PALAVRAS SÃO CARINHOS DOADOS
             </h3>
             <p className="section-subheading" style={{ maxWidth: '580px' }}>
@@ -501,9 +484,7 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
           </EditorialReveal>
 
           {guestbook.length > 0 ? (
-            <StaggerGroup
-              className="split-2"
-            >
+            <StaggerGroup className="split-2">
               {guestbook.map((entry) => (
                 <StaggerItem key={entry.id} className="flat-card">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
@@ -531,15 +512,12 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
             </StaggerGroup>
           ) : (
             <EditorialReveal>
-              <div
-                className="flat-card"
-                style={{ textAlign: 'center', paddingBlock: '36px' }}
-              >
+              <div className="flat-card" style={{ textAlign: 'center', paddingBlock: '36px' }}>
                 <p
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontStyle: 'italic',
-                    fontSize: '1.25rem',
+                    fontSize: '1.2rem',
                     opacity: 0.76,
                   }}
                 >
@@ -550,7 +528,6 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
             </EditorialReveal>
           )}
 
-          {/* Formulário rápido para enviar mensagem direto no mural */}
           <EditorialReveal delay={0.12}>
             <form
               onSubmit={handleAddWallOnly}
@@ -558,13 +535,7 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
               style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}
             >
               <span className="eyebrow">DEIXE SUA MENSAGEM</span>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                  gap: '14px',
-                }}
-              >
+              <div className="form-grid-2">
                 <input
                   type="text"
                   className="editorial-input"
@@ -589,7 +560,15 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
                 onChange={(e) => setWallMessage(e.target.value)}
                 required
               />
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '12px',
+                }}
+              >
                 <button type="submit" className="pill-btn pill-btn--sm">
                   <Send size={14} />
                   Enviar Mensagem

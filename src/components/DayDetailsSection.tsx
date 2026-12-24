@@ -116,31 +116,35 @@ export const DayDetailsSection: React.FC = () => {
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                  gap: '12px',
-                  paddingBlock: '18px',
+                  gap: '10px',
+                  paddingBlock: '16px',
                   borderTop: '1px solid var(--border-hairline)',
                   borderBottom: '1px solid var(--border-hairline)',
                 }}
               >
                 <div>
-                  <span className="eyebrow" style={{ fontSize: '0.64rem', opacity: 0.65 }}>
+                  <span className="eyebrow" style={{ fontSize: '0.62rem', opacity: 0.65 }}>
                     DATA
                   </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.6vw, 1.35rem)' }}>
                     24 · Abr · 2027
                   </p>
                 </div>
                 <div>
-                  <span className="eyebrow" style={{ fontSize: '0.64rem', opacity: 0.65 }}>
+                  <span className="eyebrow" style={{ fontSize: '0.62rem', opacity: 0.65 }}>
                     HORÁRIO
                   </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>16h00</p>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.6vw, 1.35rem)' }}>
+                    16h00
+                  </p>
                 </div>
                 <div>
-                  <span className="eyebrow" style={{ fontSize: '0.64rem', opacity: 0.65 }}>
+                  <span className="eyebrow" style={{ fontSize: '0.62rem', opacity: 0.65 }}>
                     CHEGADA
                   </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>15h30</p>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.6vw, 1.35rem)' }}>
+                    15h30
+                  </p>
                 </div>
               </div>
 
