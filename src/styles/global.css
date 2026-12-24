@@ -1,0 +1,703 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
+  color: var(--color-azul-fechado);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--color-azul-fechado);
+  line-height: 1.75;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Sutileza de papel artesanal marfim */
+  background-image:
+    radial-gradient(rgba(48, 59, 76, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(239, 148, 114, 0.04) 1px, transparent 0);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+::selection {
+  background-color: rgba(213, 45, 120, 0.16);
+  color: var(--color-azul-fechado);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   Editorial Typography Utilities
+   ========================================================= */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: var(--color-azul-fechado);
+  display: inline-block;
+}
+
+.eyebrow--accent {
+  color: var(--color-rosa);
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--color-azul-fechado);
+  line-height: 1.1;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-serif-caps);
+  text-transform: uppercase;
+  color: var(--color-azul-fechado);
+}
+
+.section-subheading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.45;
+  color: rgba(48, 59, 76, 0.82);
+}
+
+.editorial-prose {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.85;
+  color: var(--color-azul-fechado);
+  max-width: var(--prose-max-width);
+  margin-inline: auto;
+  text-align: left;
+}
+
+/* =========================================================
+   Layout Containers & Section Rhythm
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 56px);
+}
+
+.container--narrow {
+  max-width: 860px;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-gap);
+  overflow: clip;
+}
+
+.section--blush {
+  background-color: var(--color-blush-paper);
+}
+
+.section-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.section-divider {
+  width: 48px;
+  height: 1px;
+  background-color: var(--color-rosa);
+  opacity: 0.65;
+}
+
+/* =========================================================
+   Pill Buttons & Interactive Links (200px radius mandatory)
+   ========================================================= */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 30px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-rosa);
+  background-color: transparent;
+  color: var(--color-rosa);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-editorial),
+    color 0.35s var(--ease-editorial),
+    transform 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial);
+  white-space: nowrap;
+}
+
+.pill-btn:hover {
+  background-color: var(--color-rosa);
+  color: var(--color-pure-white);
+  transform: translateY(-2px);
+}
+
+.pill-btn:active {
+  transform: translateY(0);
+}
+
+.pill-btn--solid {
+  background-color: var(--color-rosa);
+  color: var(--color-pure-white);
+  border-color: var(--color-rosa);
+}
+
+.pill-btn--solid:hover {
+  background-color: var(--color-azul-fechado);
+  border-color: var(--color-azul-fechado);
+  color: var(--color-pure-white);
+}
+
+.pill-btn--ink {
+  border-color: var(--color-azul-fechado);
+  color: var(--color-azul-fechado);
+}
+
+.pill-btn--ink:hover {
+  background-color: var(--color-azul-fechado);
+  color: var(--color-pure-white);
+}
+
+.pill-btn--sm {
+  padding: 9px 20px;
+  font-size: 0.72rem;
+}
+
+.pill-btn--active {
+  background-color: var(--color-azul-fechado);
+  border-color: var(--color-azul-fechado);
+  color: var(--color-pure-white);
+}
+
+.pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Nav link with signature hover underline */
+.nav-pill-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: var(--color-azul-fechado);
+  transition: color 0.3s var(--ease-editorial);
+}
+
+.nav-pill-link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 1.5px;
+  background-color: var(--color-rosa);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.nav-pill-link:hover::after,
+.nav-pill-link--active::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   Flat Editorial Cards & Inputs (0px radius, zero shadow)
+   ========================================================= */
+.flat-card {
+  background-color: var(--surface-card);
+  border-radius: var(--radius-card);
+  border: none;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.editorial-grid-frame {
+  padding: 4px;
+  background-color: rgba(239, 148, 114, 0.28);
+}
+
+.editorial-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+@media (max-width: 1024px) {
+  .editorial-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .editorial-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editorial-input,
+.editorial-select,
+.editorial-textarea {
+  width: 100%;
+  background-color: var(--color-pure-white);
+  border: 1px solid rgba(48, 59, 76, 0.22);
+  border-radius: var(--radius-input);
+  padding: 14px 16px;
+  font-size: 0.96rem;
+  font-weight: 300;
+  color: var(--color-azul-fechado);
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.editorial-input:focus,
+.editorial-select:focus,
+.editorial-textarea:focus {
+  border-color: var(--color-rosa);
+  background-color: var(--color-pure-white);
+}
+
+.editorial-input::placeholder,
+.editorial-textarea::placeholder {
+  color: rgba(48, 59, 76, 0.44);
+}
+
+.editorial-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: var(--color-azul-fechado);
+  margin-bottom: 8px;
+}
+
+/* =========================================================
+   Scroll Progress Bar
+   ========================================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--color-rosa);
+  transform-origin: 0% 50%;
+  z-index: 120;
+}
+
+/* =========================================================
+   Header / Sticky Navigation
+   ========================================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding-block: 12px;
+  background-color: rgba(248, 245, 238, 0.86);
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.4s var(--ease-editorial),
+    border-color 0.4s var(--ease-editorial),
+    padding 0.4s var(--ease-editorial);
+  border-bottom: 1px solid rgba(48, 59, 76, 0.06);
+}
+
+.site-header--scrolled {
+  background-color: rgba(248, 245, 238, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(48, 59, 76, 0.12);
+  padding-block: 10px;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header__mobile-toggle {
+  display: none;
+  background: transparent;
+  border: 1.5px solid var(--color-azul-fechado);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--color-azul-fechado);
+}
+
+@media (max-width: 960px) {
+  .site-header__nav {
+    display: none;
+  }
+  .site-header__mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+/* =========================================================
+   Hero Editorial Poster
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 68px;
+  padding-bottom: 36px;
+  overflow: hidden;
+  background-color: var(--color-marfim);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 960px;
+  padding-inline: 20px;
+}
+
+.hero__names {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 7.6vw, 5.9rem);
+  line-height: 0.85;
+  color: var(--color-azul-fechado);
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: 10px 14px;
+}
+
+.hero__ampersand {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.85rem, 3.8vw, 3rem);
+  color: var(--color-rosa);
+  line-height: 0.84;
+  margin-block: 2px;
+}
+
+.hero__countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 92px));
+  gap: 16px;
+  margin-block: 16px 20px;
+  padding-block: 12px;
+  border-top: 1px solid rgba(48, 59, 76, 0.14);
+  border-bottom: 1px solid rgba(48, 59, 76, 0.14);
+}
+
+.hero__countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero__countdown-num {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1;
+  color: var(--color-azul-fechado);
+}
+
+.hero__countdown-label {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: rgba(48, 59, 76, 0.68);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.hero__watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.11;
+}
+
+/* =========================================================
+   Botanical Edge Decorations
+   ========================================================= */
+.botanical-corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  user-select: none;
+}
+
+.botanical-corner--tl {
+  top: 42px;
+  left: -34px;
+  width: clamp(175px, 24vw, 340px);
+}
+
+.botanical-corner--tr {
+  top: 42px;
+  right: -34px;
+  width: clamp(165px, 22vw, 315px);
+}
+
+.botanical-corner--bl {
+  bottom: -24px;
+  left: -34px;
+  width: clamp(175px, 23vw, 330px);
+}
+
+.botanical-corner--br {
+  bottom: -28px;
+  right: -34px;
+  width: clamp(185px, 26vw, 360px);
+}
+
+@media (max-width: 640px) {
+  .botanical-corner--tl,
+  .botanical-corner--tr,
+  .botanical-corner--bl,
+  .botanical-corner--br {
+    opacity: 0.65;
+  }
+}
+
+/* =========================================================
+   Photo Gallery Editorial Mosaic
+   ========================================================= */
+.editorial-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.gallery-card {
+  position: relative;
+  background-color: var(--color-pure-white);
+  padding: 12px 12px 20px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-editorial);
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+}
+
+.gallery-card__img-wrap {
+  overflow: hidden;
+  width: 100%;
+  background-color: var(--color-marfim);
+}
+
+.gallery-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-editorial);
+}
+
+.gallery-card:hover .gallery-card__img {
+  transform: scale(1.045);
+}
+
+.gallery-card__caption {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(48, 59, 76, 0.85);
+  text-align: center;
+}
+
+.gallery-card--1 {
+  grid-column: span 4;
+}
+.gallery-card--2 {
+  grid-column: span 4;
+  margin-top: 32px;
+}
+.gallery-card--3 {
+  grid-column: span 4;
+}
+.gallery-card--4 {
+  grid-column: 2 / span 10;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .gallery-card--1,
+  .gallery-card--2,
+  .gallery-card--3,
+  .gallery-card--4 {
+    grid-column: span 6;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-card--1,
+  .gallery-card--2,
+  .gallery-card--3,
+  .gallery-card--4 {
+    grid-column: span 12;
+  }
+}
+
+/* =========================================================
+   Responsive Two-Column Splits
+   ========================================================= */
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .split-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Modal / Lightbox Backdrop
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(30, 39, 53, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--color-marfim);
+  padding: clamp(24px, 4vw, 44px);
+  position: relative;
+  border: 1px solid rgba(48, 59, 76, 0.16);
+}
+
+/* =========================================================
+   Sway Keyframes for Botanical Foliage
+   ========================================================= */
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.8deg) translate3d(3px, -4px, 0);
+  }
+}
+
+.animate-sway {
+  animation: gentleSway 8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-sway-delayed {
+  animation: gentleSway 9.5s ease-in-out infinite reverse;
+  transform-origin: center;
+}
