@@ -1,7 +1,7 @@
 import React from 'react';
 import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { WEDDING_INFO } from '../config/weddingConfig';
-import { EditorialLineIcon, FigTreeIllustration } from './BotanicalArt';
+import { EditorialLineIcon, FigueiraAquarela } from './BotanicalArt';
 import { EditorialReveal, StaggerGroup, StaggerItem } from './MotionPrimitives';
 
 export const DayDetailsSection: React.FC = () => {
@@ -9,87 +9,79 @@ export const DayDetailsSection: React.FC = () => {
     <section id="o-dia" className="section">
       <div className="container">
         <EditorialReveal className="section-header">
-          <span className="eyebrow eyebrow--accent">PROGRAMAÇÃO &amp; DETALHES</span>
-          <h2 className="section-heading">O GRANDE DIA</h2>
-          <div className="section-divider" />
-          <p className="section-subheading" style={{ maxWidth: '620px' }}>
-            É com alegria que convidamos vocês para celebrar a nossa história sob a figueira.
+          <span className="section-num-tag">02 · O Grande Dia</span>
+          <h2 className="section-heading">Cerimônia &amp; Celebração</h2>
+          <p className="section-subheading" style={{ maxWidth: '600px' }}>
+            É com alegria que convidamos vocês para celebrar a nossa história no Sítio da Figueira.
           </p>
         </EditorialReveal>
 
-        {/* Grid Editorial 4 Colunas — Cards brancos planos sem sombra com ícones line-art (Referência Daniela & Moe) */}
         <EditorialReveal>
-          <div className="editorial-grid-frame">
-            <StaggerGroup className="editorial-grid-4">
-              {WEDDING_INFO.events.map((event) => (
-                <StaggerItem key={event.id} className="flat-card">
-                  <div
+          <StaggerGroup className="editorial-grid-4">
+            {WEDDING_INFO.events.map((event) => (
+              <StaggerItem key={event.id} className="flat-card">
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    gap: '12px',
+                    height: '100%',
+                  }}
+                >
+                  <EditorialLineIcon name={event.icon} size={48} />
+                  <span className="eyebrow" style={{ fontSize: '0.67rem' }}>
+                    {event.label}
+                  </span>
+                  <h3
                     style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      textAlign: 'center',
-                      gap: '14px',
-                      height: '100%',
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 500,
+                      fontSize: '1.48rem',
+                      lineHeight: 1.2,
+                      color: 'var(--color-azul-fechado)',
                     }}
                   >
-                    <EditorialLineIcon name={event.icon} size={64} />
-                    <span className="eyebrow eyebrow--accent" style={{ fontSize: '0.7rem' }}>
-                      {event.label}
-                    </span>
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontWeight: 500,
-                        fontSize: '1.55rem',
-                        lineHeight: 1.2,
-                        color: 'var(--color-azul-fechado)',
-                      }}
-                    >
-                      {event.title}
-                    </h3>
-                    <span
-                      className="eyebrow"
-                      style={{ fontSize: '0.68rem', opacity: 0.72 }}
-                    >
-                      {event.subtitle}
-                    </span>
-                    <p
-                      style={{
-                        fontSize: '0.92rem',
-                        lineHeight: 1.72,
-                        color: 'rgba(48, 59, 76, 0.85)',
-                        marginTop: '4px',
-                      }}
-                    >
-                      {event.description}
-                    </p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
-          </div>
+                    {event.title}
+                  </h3>
+                  <span className="eyebrow" style={{ fontSize: '0.64rem', opacity: 0.72 }}>
+                    {event.subtitle}
+                  </span>
+                  <p
+                    style={{
+                      fontSize: '0.89rem',
+                      lineHeight: 1.7,
+                      color: 'var(--color-ink-muted)',
+                      marginTop: '4px',
+                    }}
+                  >
+                    {event.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </EditorialReveal>
 
-        {/* Localização Editorial — Sítio da Figueira */}
+        {/* Localização Editorial com a Figueira em Aquarela Oficial */}
         <EditorialReveal delay={0.12}>
           <div
-            className="split-2"
+            className="split-2 flat-card"
             style={{
-              marginTop: '48px',
-              backgroundColor: 'var(--color-pure-white)',
-              padding: 'clamp(28px, 4vw, 48px)',
+              marginTop: '32px',
+              padding: 'clamp(24px, 4vw, 48px)',
               gap: '36px',
               alignItems: 'center',
             }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-              <span className="eyebrow eyebrow--accent">LOCAL DA CERIMÔNIA E FESTA</span>
+              <span className="eyebrow">LOCAL DA CERIMÔNIA E FESTA</span>
               <h3
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontWeight: 400,
-                  fontSize: 'clamp(2rem, 3.6vw, 2.75rem)',
+                  fontSize: 'clamp(1.95rem, 3.6vw, 2.7rem)',
                   lineHeight: 1.1,
                   color: 'var(--color-azul-fechado)',
                 }}
@@ -105,10 +97,12 @@ export const DayDetailsSection: React.FC = () => {
                   color: 'var(--color-azul-fechado)',
                 }}
               >
-                <MapPin size={18} style={{ flexShrink: 0, marginTop: '4px', color: 'var(--color-rosa)' }} />
+                <MapPin size={17} style={{ flexShrink: 0, marginTop: '4px', opacity: 0.75 }} />
                 <div>
-                  <p style={{ fontWeight: 400, fontSize: '1rem' }}>{WEDDING_INFO.venue.address}</p>
-                  <p style={{ fontSize: '0.92rem', opacity: 0.76 }}>{WEDDING_INFO.venue.neighborhood}</p>
+                  <p style={{ fontWeight: 400, fontSize: '0.98rem' }}>{WEDDING_INFO.venue.address}</p>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>
+                    {WEDDING_INFO.venue.neighborhood}
+                  </p>
                 </div>
               </div>
 
@@ -123,37 +117,37 @@ export const DayDetailsSection: React.FC = () => {
                 }}
               >
                 <div>
-                  <span className="eyebrow" style={{ fontSize: '0.62rem', opacity: 0.65 }}>
+                  <span className="eyebrow" style={{ fontSize: '0.6rem' }}>
                     DATA
                   </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.6vw, 1.35rem)' }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.4vw, 1.35rem)' }}>
                     24 · Abr · 2027
                   </p>
                 </div>
                 <div>
-                  <span className="eyebrow" style={{ fontSize: '0.62rem', opacity: 0.65 }}>
+                  <span className="eyebrow" style={{ fontSize: '0.6rem' }}>
                     HORÁRIO
                   </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.6vw, 1.35rem)' }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.4vw, 1.35rem)' }}>
                     16h00
                   </p>
                 </div>
                 <div>
-                  <span className="eyebrow" style={{ fontSize: '0.62rem', opacity: 0.65 }}>
+                  <span className="eyebrow" style={{ fontSize: '0.6rem' }}>
                     CHEGADA
                   </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.6vw, 1.35rem)' }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 3.4vw, 1.35rem)' }}>
                     15h30
                   </p>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '6px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px' }}>
                 <a
                   href={WEDDING_INFO.venue.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pill-btn pill-btn--sm"
+                  className="pill-btn pill-btn--sm pill-btn--solid"
                 >
                   <ExternalLink size={14} />
                   Google Maps
@@ -174,19 +168,19 @@ export const DayDetailsSection: React.FC = () => {
               <div
                 style={{
                   backgroundColor: 'var(--color-marfim)',
-                  padding: '20px 16px 8px',
+                  padding: '18px 14px 12px',
                   textAlign: 'center',
+                  border: '1px solid rgba(48, 59, 76, 0.08)',
                 }}
               >
-                <FigTreeIllustration mode="editorial" />
+                <FigueiraAquarela />
                 <p
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontStyle: 'italic',
                     fontSize: '0.98rem',
-                    opacity: 0.78,
-                    marginTop: '-10px',
-                    paddingBottom: '12px',
+                    color: 'var(--color-ink-muted)',
+                    marginTop: '10px',
                   }}
                 >
                   {WEDDING_INFO.concept.identityNote}
@@ -199,9 +193,9 @@ export const DayDetailsSection: React.FC = () => {
                 loading="lazy"
                 style={{
                   width: '100%',
-                  height: '210px',
+                  height: '200px',
                   border: '1px solid var(--border-hairline)',
-                  filter: 'sepia(14%) saturate(82%) contrast(96%)',
+                  filter: 'sepia(14%) saturate(75%) contrast(95%)',
                 }}
               />
             </div>

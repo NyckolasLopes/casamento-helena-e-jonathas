@@ -155,11 +155,10 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
     <section id="rsvp" className="section">
       <div className="container container--narrow">
         <EditorialReveal className="section-header">
-          <EditorialLineIcon name="rsvp" size={56} />
-          <span className="eyebrow eyebrow--accent">CONFIRMAÇÃO DE PRESENÇA</span>
-          <h2 className="section-heading">FAÇA PARTE DO NOSSO DIA</h2>
-          <div className="section-divider" />
-          <p className="section-subheading" style={{ maxWidth: '600px' }}>
+          <span className="section-num-tag">06 · Confirmação de Presença</span>
+          <EditorialLineIcon name="rsvp" size={44} />
+          <h2 className="section-heading">Confirme sua Presença</h2>
+          <p className="section-subheading" style={{ maxWidth: '580px' }}>
             Faça parte da nossa história de amor — confirme sua presença para que possamos receber
             você com todo carinho.
           </p>

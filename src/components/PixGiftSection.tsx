@@ -8,7 +8,7 @@ import {
   generatePixPayload,
   validatePixKey,
 } from '../utils/pix';
-import { EditorialLineIcon, TulipCluster } from './BotanicalArt';
+import { EditorialLineIcon } from './BotanicalArt';
 import { EditorialReveal } from './MotionPrimitives';
 
 interface PixGiftSectionProps {
@@ -82,7 +82,7 @@ export const PixGiftSection: React.FC<PixGiftSectionProps> = ({
       margin: 4,
       errorCorrectionLevel: 'M',
       color: {
-        dark: '#1E2735',
+        dark: '#222B38',
         light: '#FFFFFF',
       },
     })
@@ -142,24 +142,19 @@ export const PixGiftSection: React.FC<PixGiftSectionProps> = ({
   };
 
   return (
-    <section id="pix" className="section section--blush">
-      <div className="botanical-corner botanical-corner--bl animate-sway-delayed" style={{ opacity: 0.42 }}>
-        <TulipCluster variant="bl" />
-      </div>
-
+    <section id="pix" className="section">
       <div className="container container--narrow" style={{ position: 'relative', zIndex: 2 }}>
         <EditorialReveal className="section-header">
-          <EditorialLineIcon name="pix" size={56} />
-          <span className="eyebrow eyebrow--accent">CARINHO PARA OS NOIVOS</span>
-          <h2 className="section-heading">PRESENTE</h2>
-          <div className="section-divider" />
-          <p className="section-subheading" style={{ maxWidth: '640px' }}>
+          <span className="section-num-tag">05 · Presente</span>
+          <EditorialLineIcon name="pix" size={44} />
+          <h2 className="section-heading">Presente</h2>
+          <p className="section-subheading" style={{ maxWidth: '580px' }}>
             A sua presença à sombra da figueira já é o nosso maior presente.
           </p>
         </EditorialReveal>
 
         <EditorialReveal delay={0.08}>
-          <p className="editorial-prose" style={{ textAlign: 'center', marginBottom: '36px' }}>
+          <p className="editorial-prose" style={{ textAlign: 'center', marginBottom: '34px' }}>
             Não montamos lista tradicional de presentes — para nós, o mais importante é celebrar
             junto com quem amamos. Se ainda assim você desejar nos presentear com algum mimo para a
             nossa nova fase, deixamos abaixo o nosso Pix para contribuir com o valor que o seu
@@ -181,7 +176,7 @@ export const PixGiftSection: React.FC<PixGiftSectionProps> = ({
                     gap: '16px',
                   }}
                 >
-                  <QrCode size={32} style={{ color: 'var(--color-rosa)' }} />
+                  <QrCode size={30} style={{ color: 'var(--color-azul-fechado)' }} />
                   <h3
                     style={{
                       fontFamily: 'var(--font-display)',

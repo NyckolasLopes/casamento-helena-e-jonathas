@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { WEDDING_INFO } from '../config/weddingConfig';
-import { FigTreeIllustration, MonogramHJ, TulipCluster } from './BotanicalArt';
+import { FigueiraLineArt, FloralCorner, MonogramHJ } from './BotanicalArt';
 
 interface TimeLeft {
   days: number;
@@ -24,16 +24,6 @@ function calculateTimeLeft(): TimeLeft {
 }
 
 export const HeroSection: React.FC = () => {
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const foliageY = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.25]);
-
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft);
 
   useEffect(() => {
@@ -46,134 +36,165 @@ export const HeroSection: React.FC = () => {
   const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
-    <section id="inicio" ref={heroRef} className="hero">
-      {/* Ilustrações botânicas sangrando nas quatro bordas com parallax suave */}
+    <section id="inicio" className="hero">
+      {/* Cartão editorial fiel ao 02 Convite + 01 Save the Date */}
       <motion.div
-        style={{ y: foliageY }}
-        className="botanical-corner botanical-corner--tl animate-sway"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="hero-card"
       >
-        <TulipCluster variant="tl" />
-      </motion.div>
+        {/* Florais oficiais em aquarela exatamente nos cantos superior esquerdo e inferior direito */}
+        <div className="hero-card__floral-tl animate-sway">
+          <FloralCorner variant="tl" />
+        </div>
+        <div className="hero-card__floral-br animate-sway-br">
+          <FloralCorner variant="br" />
+        </div>
 
-      <motion.div
-        style={{ y: foliageY }}
-        className="botanical-corner botanical-corner--tr animate-sway-delayed"
-      >
-        <TulipCluster variant="tr" />
-      </motion.div>
+        {/* Figueira em traço azul em transparência ao fundo — exatamente como no convite */}
+        <div className="hero-card__watermark">
+          <FigueiraLineArt />
+        </div>
 
-      <motion.div
-        style={{ y: foliageY }}
-        className="botanical-corner botanical-corner--bl animate-sway-delayed"
-      >
-        <TulipCluster variant="bl" />
-      </motion.div>
+        <div className="hero-card__content">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            style={{ marginBottom: '12px' }}
+          >
+            <MonogramHJ size={48} />
+          </motion.div>
 
-      <motion.div
-        style={{ y: foliageY }}
-        className="botanical-corner botanical-corner--br animate-sway"
-      >
-        <TulipCluster variant="br" />
-      </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.18 }}
+            style={{
+              fontSize: 'clamp(0.84rem, 1.5vw, 0.94rem)',
+              fontWeight: 400,
+              color: 'var(--color-azul-fechado)',
+              maxWidth: '340px',
+              lineHeight: 1.55,
+            }}
+          >
+            {WEDDING_INFO.concept.poeticLead}
+          </motion.p>
 
-      {/* Figueira em transparência ao fundo — exatamente como no convite do moodboard */}
-      <motion.div style={{ y: watermarkY }} className="hero__watermark">
-        <FigTreeIllustration
-          mode="watermark"
-          className="w-full"
-        />
-      </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="hero__names-script"
+          >
+            <span>{WEDDING_INFO.couple.bride}</span>
+            <span className="hero__names-e">e</span>
+            <span>{WEDDING_INFO.couple.groom}</span>
+          </motion.h1>
 
-      <motion.div style={{ opacity: contentOpacity }} className="hero__content">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          style={{ marginBottom: '18px' }}
-        >
-          <MonogramHJ size={48} />
-        </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.32 }}
+            style={{
+              fontSize: 'clamp(0.82rem, 1.4vw, 0.92rem)',
+              color: 'var(--color-azul-fechado)',
+              maxWidth: '340px',
+              lineHeight: 1.55,
+            }}
+          >
+            É com alegria que convidamos você para celebrar a nossa.
+          </motion.p>
 
-        <motion.span
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="eyebrow"
-        >
-          {WEDDING_INFO.date.dayOfWeek} · {WEDDING_INFO.date.day} de {WEDDING_INFO.date.month} de{' '}
-          {WEDDING_INFO.date.year} · {WEDDING_INFO.date.time}
-        </motion.span>
+          {/* Bloco de data fiel ao 02 Convite: SÁBADO | 24 ABRIL 2027 | 16:00 */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.38 }}
+            className="invite-date-lockup"
+          >
+            <span className="invite-date-lockup__side invite-date-lockup__side--left">
+              {WEDDING_INFO.date.dayOfWeek}
+            </span>
+            <div className="invite-date-lockup__center">
+              <span className="invite-date-lockup__day">{WEDDING_INFO.date.day}</span>
+              <span className="invite-date-lockup__month">
+                {WEDDING_INFO.date.month} · {WEDDING_INFO.date.year}
+              </span>
+            </div>
+            <span className="invite-date-lockup__side invite-date-lockup__side--right">
+              {WEDDING_INFO.date.time}
+            </span>
+          </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="hero__names"
-        >
-          <span>{WEDDING_INFO.couple.bride}</span>
-          <span className="hero__ampersand">&amp;</span>
-          <span>{WEDDING_INFO.couple.groom}</span>
-        </motion.h1>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.44 }}
+            style={{ marginBottom: '4px' }}
+          >
+            <p
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1.25rem, 2.4vw, 1.5rem)',
+                fontWeight: 500,
+                color: 'var(--color-azul-fechado)',
+              }}
+            >
+              {WEDDING_INFO.venue.name}
+            </p>
+            <p
+              style={{
+                fontSize: '0.78rem',
+                color: 'var(--color-ink-muted)',
+                marginTop: '2px',
+              }}
+            >
+              {WEDDING_INFO.venue.address} · {WEDDING_INFO.venue.neighborhood}
+            </p>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="script-accent"
-          style={{ fontSize: 'clamp(2rem, 4.4vw, 3.2rem)', marginBottom: '10px' }}
-        >
-          {WEDDING_INFO.concept.title}
-        </motion.p>
+          {/* Contagem regressiva discreta */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.5 }}
+            className="hero__countdown"
+            aria-label="Contagem regressiva para o casamento"
+          >
+            <div className="hero__countdown-cell">
+              <span className="hero__countdown-num">{timeLeft.days}</span>
+              <span className="hero__countdown-label">Dias</span>
+            </div>
+            <div className="hero__countdown-cell">
+              <span className="hero__countdown-num">{pad(timeLeft.hours)}</span>
+              <span className="hero__countdown-label">Horas</span>
+            </div>
+            <div className="hero__countdown-cell">
+              <span className="hero__countdown-num">{pad(timeLeft.minutes)}</span>
+              <span className="hero__countdown-label">Min</span>
+            </div>
+            <div className="hero__countdown-cell">
+              <span className="hero__countdown-num">{pad(timeLeft.seconds)}</span>
+              <span className="hero__countdown-label">Seg</span>
+            </div>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          className="eyebrow"
-          style={{ opacity: 0.78, fontSize: '0.72rem' }}
-        >
-          {WEDDING_INFO.venue.name} · {WEDDING_INFO.date.city}
-        </motion.p>
-
-        {/* Contagem Regressiva Editorial */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="hero__countdown"
-          aria-label="Contagem regressiva para o casamento"
-        >
-          <div className="hero__countdown-cell">
-            <span className="hero__countdown-num">{timeLeft.days}</span>
-            <span className="hero__countdown-label">Dias</span>
-          </div>
-          <div className="hero__countdown-cell">
-            <span className="hero__countdown-num">{pad(timeLeft.hours)}</span>
-            <span className="hero__countdown-label">Horas</span>
-          </div>
-          <div className="hero__countdown-cell">
-            <span className="hero__countdown-num">{pad(timeLeft.minutes)}</span>
-            <span className="hero__countdown-label">Minutos</span>
-          </div>
-          <div className="hero__countdown-cell">
-            <span className="hero__countdown-num">{pad(timeLeft.seconds)}</span>
-            <span className="hero__countdown-label">Segundos</span>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
-          className="hero__actions"
-        >
-          <a href="#rsvp" className="pill-btn pill-btn--solid">
-            Confirmar Presença
-          </a>
-          <a href="#pix" className="pill-btn">
-            Presente
-          </a>
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.56 }}
+            className="hero__actions"
+          >
+            <a href="#rsvp" className="pill-btn pill-btn--solid">
+              Confirmar Presença
+            </a>
+            <a href="#pix" className="pill-btn">
+              Presente
+            </a>
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );

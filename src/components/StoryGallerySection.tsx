@@ -12,7 +12,8 @@ export const StoryGallerySection: React.FC = () => {
     if (activeIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveIndex(null);
-      if (e.key === 'ArrowRight') setActiveIndex((prev) => (prev === null ? null : (prev + 1) % photos.length));
+      if (e.key === 'ArrowRight')
+        setActiveIndex((prev) => (prev === null ? null : (prev + 1) % photos.length));
       if (e.key === 'ArrowLeft')
         setActiveIndex((prev) => (prev === null ? null : (prev - 1 + photos.length) % photos.length));
     };
@@ -21,26 +22,23 @@ export const StoryGallerySection: React.FC = () => {
   }, [activeIndex, photos.length]);
 
   return (
-    <section id="historia" className="section section--blush">
+    <section id="historia" className="section">
       <div className="container">
         <EditorialReveal className="section-header">
-          <span className="eyebrow eyebrow--accent">{WEDDING_INFO.welcome.eyebrow}</span>
-          <h2 className="section-heading">{WEDDING_INFO.story.title}</h2>
-          <div className="section-divider" />
-          <p className="section-subheading" style={{ maxWidth: '640px' }}>
-            “{WEDDING_INFO.concept.poeticLead}”
+          <span className="section-num-tag">01 · Nossa História</span>
+          <h2 className="section-heading">{WEDDING_INFO.concept.title}</h2>
+          <p className="section-subheading" style={{ maxWidth: '580px' }}>
+            {WEDDING_INFO.welcome.subtitle}
           </p>
         </EditorialReveal>
 
-        {/* Texto editorial em duas passagens (Boas-vindas + Nossa História do site original) */}
-        <EditorialReveal delay={0.1}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <EditorialReveal delay={0.08}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <p className="editorial-prose">{WEDDING_INFO.welcome.body}</p>
             <p className="editorial-prose">{WEDDING_INFO.story.body}</p>
           </div>
         </EditorialReveal>
 
-        {/* Álbum Editorial Assimétrico com as 4 fotos reais em alta resolução */}
         <StaggerGroup className="editorial-gallery">
           {photos.map((photo, idx) => (
             <StaggerItem key={photo.id} className={`gallery-card gallery-card--${idx + 1}`}>
@@ -76,17 +74,18 @@ export const StoryGallerySection: React.FC = () => {
           ))}
         </StaggerGroup>
 
-        <EditorialReveal delay={0.15}>
+        <EditorialReveal delay={0.14}>
           <p
-            className="script-accent"
             style={{
               textAlign: 'center',
-              fontSize: 'clamp(1.7rem, 3.2vw, 2.35rem)',
-              marginTop: '52px',
+              fontFamily: 'var(--font-display)',
+              fontStyle: 'italic',
+              fontSize: 'clamp(1.25rem, 2.4vw, 1.65rem)',
+              marginTop: '44px',
               color: 'var(--color-azul-fechado)',
             }}
           >
-            {WEDDING_INFO.concept.closingQuote}
+            “{WEDDING_INFO.concept.closingQuote}”
           </p>
         </EditorialReveal>
       </div>
@@ -114,7 +113,7 @@ export const StoryGallerySection: React.FC = () => {
                 position: 'relative',
                 maxWidth: '940px',
                 width: '100%',
-                backgroundColor: '#FFFFFF',
+                backgroundColor: 'var(--color-paper)',
                 padding: '16px 16px 24px',
               }}
             >
@@ -128,7 +127,7 @@ export const StoryGallerySection: React.FC = () => {
                   top: '24px',
                   right: '24px',
                   zIndex: 4,
-                  backgroundColor: 'rgba(248, 245, 238, 0.92)',
+                  backgroundColor: 'rgba(246, 242, 234, 0.92)',
                   padding: '8px 14px',
                 }}
               >
@@ -142,7 +141,7 @@ export const StoryGallerySection: React.FC = () => {
                   width: '100%',
                   maxHeight: '72vh',
                   objectFit: 'contain',
-                  backgroundColor: '#F8F5EE',
+                  backgroundColor: 'var(--color-marfim)',
                 }}
               />
 
@@ -160,7 +159,7 @@ export const StoryGallerySection: React.FC = () => {
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontStyle: 'italic',
-                    fontSize: '1.2rem',
+                    fontSize: '1.15rem',
                     color: 'var(--color-azul-fechado)',
                   }}
                 >

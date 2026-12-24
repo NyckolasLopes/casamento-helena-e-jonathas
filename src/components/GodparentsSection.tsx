@@ -1,27 +1,25 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
 import { WEDDING_INFO } from '../config/weddingConfig';
-import { EditorialLineIcon } from './BotanicalArt';
+import { MonogramHJ } from './BotanicalArt';
 import { EditorialReveal } from './MotionPrimitives';
 
 export const GodparentsSection: React.FC = () => {
   const { godparents } = WEDDING_INFO;
-  const [selectedColor, setSelectedColor] = useState(godparents.madrinhas.swatches[1]);
 
   return (
     <section id="padrinhos" className="section">
       <div className="container">
         <EditorialReveal className="section-header">
-          <span className="eyebrow eyebrow--accent">{godparents.eyebrow}</span>
-          <h2 className="section-heading">{godparents.title}</h2>
-          <div className="section-divider" />
-          <p className="section-subheading" style={{ maxWidth: '640px' }}>
+          <span className="section-num-tag">04 · Manual dos Padrinhos</span>
+          <h2 className="section-heading">Nossa Singela Homenagem</h2>
+          <p className="section-subheading" style={{ maxWidth: '580px' }}>
             {godparents.subtitle}
           </p>
         </EditorialReveal>
 
+        {/* Frente e verso fiel ao 04 Manual dos padrinhos — sem ornamentos florais nos cantos */}
         <div className="split-2">
-          {/* Card Madrinhas */}
+          {/* Card Madrinhas com aquarela oficial dos 7 vestidos vibrantes */}
           <EditorialReveal>
             <div
               className="flat-card"
@@ -31,18 +29,20 @@ export const GodparentsSection: React.FC = () => {
                 flexDirection: 'column',
                 alignItems: 'center',
                 textAlign: 'center',
-                gap: '20px',
-                padding: 'clamp(32px, 4vw, 48px)',
+                gap: '16px',
+                padding: 'clamp(28px, 4vw, 44px)',
               }}
             >
-              <EditorialLineIcon name="dress" size={64} />
-              <span className="eyebrow eyebrow--accent">INSPIRAÇÃO DE CORES</span>
+              <span className="eyebrow" style={{ fontSize: '0.64rem', letterSpacing: '0.24em' }}>
+                MANUAL DOS PADRINHOS
+              </span>
               <h3
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontWeight: 400,
-                  fontSize: '2.2rem',
+                  fontSize: 'clamp(2rem, 3.6vw, 2.5rem)',
                   color: 'var(--color-azul-fechado)',
+                  lineHeight: 1.1,
                 }}
               >
                 {godparents.madrinhas.title}
@@ -50,90 +50,37 @@ export const GodparentsSection: React.FC = () => {
 
               <p
                 style={{
-                  fontSize: '0.98rem',
-                  lineHeight: 1.8,
-                  color: 'rgba(48, 59, 76, 0.88)',
-                  maxWidth: '420px',
+                  fontSize: '0.92rem',
+                  lineHeight: 1.75,
+                  color: 'var(--color-ink-muted)',
+                  maxWidth: '410px',
                 }}
               >
                 {godparents.madrinhas.text}
               </p>
 
-              {/* Swatches interativos das cores vibrantes do Manual dos Padrinhos */}
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  justifyContent: 'center',
-                  gap: '12px',
-                  marginTop: '8px',
-                }}
-              >
-                {godparents.madrinhas.swatches.map((swatch) => {
-                  const active = selectedColor.name === swatch.name;
-                  return (
-                    <motion.button
-                      key={swatch.name}
-                      type="button"
-                      whileHover={{ scale: 1.12 }}
-                      whileTap={{ scale: 0.96 }}
-                      onClick={() => setSelectedColor(swatch)}
-                      aria-label={`Selecionar cor referência ${swatch.name}`}
-                      style={{
-                        width: '44px',
-                        height: '44px',
-                        borderRadius: '200px',
-                        backgroundColor: swatch.hex,
-                        border: active
-                          ? '3px solid var(--color-azul-fechado)'
-                          : '2px solid transparent',
-                        outline: active ? '2px solid #FFFFFF' : 'none',
-                        outlineOffset: '-5px',
-                        cursor: 'pointer',
-                      }}
-                    />
-                  );
-                })}
-              </div>
-
-              <div
-                style={{
-                  padding: '8px 20px',
-                  borderRadius: '200px',
-                  border: '1px solid var(--border-hairline)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                }}
-              >
-                <span
-                  style={{
-                    width: '10px',
-                    height: '10px',
-                    borderRadius: '50%',
-                    backgroundColor: selectedColor.hex,
-                  }}
+              <div style={{ width: '100%', maxWidth: '420px', marginBlock: '8px' }}>
+                <img
+                  src="./images/stationery/madrinhas-aquarela.jpg"
+                  alt="Ilustração em aquarela de vestidos vibrantes para madrinhas"
+                  className="watercolor-blend"
+                  style={{ width: '100%', height: 'auto', marginInline: 'auto' }}
                 />
-                <span className="eyebrow" style={{ fontSize: '0.68rem' }}>
-                  {selectedColor.name}
-                </span>
               </div>
 
               <p
                 style={{
-                  fontFamily: 'var(--font-display)',
-                  fontStyle: 'italic',
-                  fontSize: '0.98rem',
-                  opacity: 0.72,
+                  fontSize: '0.8rem',
+                  color: 'var(--color-ink-muted)',
                   marginTop: 'auto',
                 }}
               >
-                {godparents.madrinhas.footnote}
+                As cores acima são apenas referências!
               </p>
             </div>
           </EditorialReveal>
 
-          {/* Card Padrinhos */}
+          {/* Card Padrinhos com aquarela oficial do terno azul sem gravata */}
           <EditorialReveal delay={0.1}>
             <div
               className="flat-card"
@@ -143,18 +90,20 @@ export const GodparentsSection: React.FC = () => {
                 flexDirection: 'column',
                 alignItems: 'center',
                 textAlign: 'center',
-                gap: '20px',
-                padding: 'clamp(32px, 4vw, 48px)',
+                gap: '16px',
+                padding: 'clamp(28px, 4vw, 44px)',
               }}
             >
-              <EditorialLineIcon name="suit" size={64} />
-              <span className="eyebrow eyebrow--accent">TRAJE OFICIAL</span>
+              <span className="eyebrow" style={{ fontSize: '0.64rem', letterSpacing: '0.24em' }}>
+                MANUAL DOS PADRINHOS
+              </span>
               <h3
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontWeight: 400,
-                  fontSize: '2.2rem',
+                  fontSize: 'clamp(2rem, 3.6vw, 2.5rem)',
                   color: 'var(--color-azul-fechado)',
+                  lineHeight: 1.1,
                 }}
               >
                 {godparents.padrinhos.title}
@@ -162,85 +111,42 @@ export const GodparentsSection: React.FC = () => {
 
               <p
                 style={{
-                  fontSize: '0.98rem',
-                  lineHeight: 1.8,
-                  color: 'rgba(48, 59, 76, 0.88)',
-                  maxWidth: '420px',
+                  fontSize: '0.92rem',
+                  lineHeight: 1.75,
+                  color: 'var(--color-ink-muted)',
+                  maxWidth: '410px',
                 }}
               >
                 {godparents.padrinhos.text}
               </p>
 
-              {/* Paleta visual do traje masculino */}
-              <div style={{ display: 'flex', gap: '14px', alignItems: 'center', marginTop: '8px' }}>
-                <div style={{ textAlign: 'center' }}>
-                  <div
-                    style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '200px',
-                      backgroundColor: '#303B4C',
-                      marginInline: 'auto',
-                    }}
-                  />
-                  <span className="eyebrow" style={{ fontSize: '0.62rem', marginTop: '6px' }}>
-                    Azul
-                  </span>
-                </div>
-                <div style={{ textAlign: 'center' }}>
-                  <div
-                    style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '200px',
-                      backgroundColor: '#FFFFFF',
-                      border: '1px solid rgba(48, 59, 76, 0.25)',
-                      marginInline: 'auto',
-                    }}
-                  />
-                  <span className="eyebrow" style={{ fontSize: '0.62rem', marginTop: '6px' }}>
-                    Branco
-                  </span>
-                </div>
+              <div style={{ width: '100%', maxWidth: '210px', marginBlock: '6px' }}>
+                <img
+                  src="./images/stationery/padrinhos-aquarela.jpg"
+                  alt="Ilustração em aquarela de terno azul com camisa branca e sem gravata"
+                  className="watercolor-blend"
+                  style={{ width: '100%', height: 'auto', marginInline: 'auto' }}
+                />
               </div>
 
-              <ul
+              <div
                 style={{
-                  listStyle: 'none',
+                  marginTop: 'auto',
+                  paddingTop: '14px',
+                  borderTop: '1px solid var(--border-hairline)',
+                  width: '100%',
+                  maxWidth: '280px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '10px',
-                  width: '100%',
-                  maxWidth: '340px',
-                  marginTop: '6px',
-                  textAlign: 'left',
+                  alignItems: 'center',
+                  gap: '6px',
                 }}
               >
-                {godparents.padrinhos.details.map((detail) => (
-                  <li
-                    key={detail}
-                    style={{
-                      padding: '10px 14px',
-                      backgroundColor: 'var(--color-marfim)',
-                      fontSize: '0.9rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: '6px',
-                        height: '6px',
-                        borderRadius: '50%',
-                        backgroundColor: 'var(--color-azul-fechado)',
-                        flexShrink: 0,
-                      }}
-                    />
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
+                <MonogramHJ size={26} />
+                <span className="eyebrow" style={{ fontSize: '0.62rem' }}>
+                  HELENA E JONATHAS · 24 DE ABRIL · PORTO ALEGRE
+                </span>
+              </div>
             </div>
           </EditorialReveal>
         </div>

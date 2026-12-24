@@ -88,7 +88,7 @@ export const IntroCurtain: React.FC<IntroCurtainProps> = ({ visible, onDismiss }
           position: 'fixed',
           inset: 0,
           zIndex: 300,
-          backgroundColor: '#F8F5EE',
+          backgroundColor: '#F6F2EA',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',

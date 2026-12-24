@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
 import { WEDDING_INFO } from '../config/weddingConfig';
-import { MonogramHJ, TulipCluster } from './BotanicalArt';
+import { FloralCorner, MonogramHJ } from './BotanicalArt';
 
 interface FooterProps {
   onOpenAdmin: () => void;
@@ -10,11 +10,11 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
   return (
     <footer className="site-footer">
-      <div className="botanical-corner botanical-corner--bl animate-sway" style={{ opacity: 0.42 }}>
-        <TulipCluster variant="bl" />
+      <div className="site-footer__floral-bl">
+        <FloralCorner variant="bl" />
       </div>
-      <div className="botanical-corner botanical-corner--br animate-sway-delayed" style={{ opacity: 0.42 }}>
-        <TulipCluster variant="br" />
+      <div className="site-footer__floral-br">
+        <FloralCorner variant="br" />
       </div>
 
       <div
@@ -25,14 +25,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '16px',
+          gap: '14px',
         }}
       >
-        <MonogramHJ size={52} />
+        <MonogramHJ size={46} />
 
         <p
           className="script-accent"
-          style={{ fontSize: 'clamp(2.1rem, 5vw, 3.1rem)', marginTop: '4px' }}
+          style={{ fontSize: 'clamp(2.2rem, 5vw, 3.1rem)', marginTop: '4px' }}
         >
           {WEDDING_INFO.couple.fullName}
         </p>
@@ -44,17 +44,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
         <p
           style={{
             fontFamily: 'var(--font-display)',
-            fontStyle: 'italic',
             fontSize: '1.15rem',
-            opacity: 0.78,
+            color: 'var(--color-ink-muted)',
             maxWidth: '460px',
-            marginTop: '6px',
+            marginTop: '4px',
           }}
         >
-          “{WEDDING_INFO.concept.closingQuote}”
+          {WEDDING_INFO.concept.identityNote}
         </p>
 
-        <div style={{ marginTop: '24px' }}>
+        <div style={{ marginTop: '20px' }}>
           <button
             type="button"
             onClick={onOpenAdmin}
