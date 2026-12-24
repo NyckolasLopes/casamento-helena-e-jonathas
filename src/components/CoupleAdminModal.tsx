@@ -309,7 +309,7 @@ export const CoupleAdminModal: React.FC<CoupleAdminModalProps> = ({
               <form onSubmit={handleSavePix} className="flat-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <p style={{ fontSize: '0.9rem', opacity: 0.82 }}>
                   A chave cadastrada aqui gera o QR Code bancário oficial (BACEN/EMV) na seção{' '}
-                  <strong>Presente via Pix</strong>. Para deixar fixo para todos os convidados sem
+                  <strong>Presente</strong>. Para deixar fixo para todos os convidados sem
                   depender do navegador, você pode usar o botão <em>Copiar Link com Pix</em> ou
                   salvar em <code>src/config/weddingConfig.ts</code>.
                 </p>

@@ -165,7 +165,7 @@ export const PixGiftSection: React.FC<PixGiftSectionProps> = ({
         <EditorialReveal className="section-header">
           <EditorialLineIcon name="pix" size={56} />
           <span className="eyebrow eyebrow--accent">CARINHO PARA OS NOIVOS</span>
-          <h2 className="section-heading">PRESENTE VIA PIX</h2>
+          <h2 className="section-heading">PRESENTE</h2>
           <div className="section-divider" />
           <p className="section-subheading" style={{ maxWidth: '640px' }}>
             A sua presença à sombra da figueira já é o nosso maior presente.

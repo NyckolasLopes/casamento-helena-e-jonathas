@@ -171,7 +171,7 @@ export const HeroSection: React.FC = () => {
             Confirmar Presença
           </a>
           <a href="#pix" className="pill-btn">
-            Mimo via Pix
+            Presente
           </a>
         </motion.div>
       </motion.div>

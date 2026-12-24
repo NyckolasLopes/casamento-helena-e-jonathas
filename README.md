@@ -49,7 +49,7 @@ npm run build
 
 Você pode cadastrar a chave Pix de 3 formas:
 
-1. **Pela interface do site**: na seção **Presente via Pix** ou na **Área dos Noivos** (no rodapé).
+1. **Pela interface do site**: na seção **Presente** ou na **Área dos Noivos** (no rodapé).
 2. **Por link compartilhável**: na **Área dos Noivos → Chave Pix**, clique em **"Copiar Link com Pix Configurado"**.
 3. **Fixa no código (recomendado para publicação oficial)**: edite `DEFAULT_PIX_CONFIG` em `src/config/weddingConfig.ts`:
 

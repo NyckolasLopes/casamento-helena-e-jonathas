@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { href: '#o-dia', label: 'O Grande Dia' },
   { href: '#cardapio', label: 'Cardápio' },
   { href: '#padrinhos', label: 'Padrinhos' },
-  { href: '#pix', label: 'Presente Pix' },
+  { href: '#pix', label: 'Presente' },
   { href: '#rsvp', label: 'Presença' },
 ];
 
