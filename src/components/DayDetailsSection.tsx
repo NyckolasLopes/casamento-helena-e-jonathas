@@ -164,23 +164,16 @@ export const DayDetailsSection: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div
-                style={{
-                  backgroundColor: 'var(--color-marfim)',
-                  padding: '18px 14px 12px',
-                  textAlign: 'center',
-                  border: '1px solid rgba(48, 59, 76, 0.08)',
-                }}
-              >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+              <div style={{ textAlign: 'center', paddingInline: '6px' }}>
                 <FigueiraAquarela />
                 <p
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontStyle: 'italic',
-                    fontSize: '0.98rem',
+                    fontSize: '1rem',
                     color: 'var(--color-ink-muted)',
-                    marginTop: '10px',
+                    marginTop: '8px',
                   }}
                 >
                   {WEDDING_INFO.concept.identityNote}
@@ -194,8 +187,8 @@ export const DayDetailsSection: React.FC = () => {
                 style={{
                   width: '100%',
                   height: '200px',
-                  border: '1px solid var(--border-hairline)',
-                  filter: 'sepia(14%) saturate(75%) contrast(95%)',
+                  border: 'none',
+                  filter: 'sepia(12%) saturate(80%) contrast(96%)',
                 }}
               />
             </div>

@@ -93,10 +93,10 @@ export const FigueiraLineArt: React.FC<{ className?: string }> = ({ className = 
 
 export const FigueiraAquarela: React.FC<{ className?: string }> = ({ className = '' }) => (
   <img
-    src="./images/stationery/figueira-aquarela.jpg"
+    src="./images/stationery/figueira-aquarela.webp"
     alt="Ilustração em aquarela da figueira e cerimônia ao ar livre no Sítio da Figueira"
-    className={`watercolor-blend ${className}`}
-    style={{ width: '100%', height: 'auto' }}
+    className={className}
+    style={{ width: '100%', height: 'auto', userSelect: 'none' }}
   />
 );
 
